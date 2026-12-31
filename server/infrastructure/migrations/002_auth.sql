@@ -1,0 +1,10 @@
+CREATE TABLE users (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+  password_hash TEXT NOT NULL,
+  role TEXT NOT NULL CHECK(role IN ('CLIENTE', 'ATENDENTE', 'COZINHA', 'GERENTE')),
+  customer_id INTEGER UNIQUE REFERENCES customers(id),
+  created_at TEXT NOT NULL
+);
+ALTER TABLE audit ADD COLUMN user_id INTEGER REFERENCES users(id);
