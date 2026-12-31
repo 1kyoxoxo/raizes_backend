@@ -1,0 +1,244 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 860" width="1280" height="860" font-family="Inter, Segoe UI, Arial, sans-serif">
+  <defs>
+    <style>
+      .bg { fill: #f4f7fb; }
+      .title { font-size: 22px; font-weight: 800; fill: #0f2544; }
+      .subtitle { font-size: 13px; fill: #516581; }
+      .box { fill: #ffffff; stroke: #1e3a5f; stroke-width: 1.5; rx: 8; }
+      .hdr { fill: #0f2544; }
+      .tbl { font-size: 13px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+      .col { font-size: 11.5px; fill: #1e293b; }
+      .key-pk { font-size: 10px; font-weight: 700; fill: #0284c7; }
+      .key-fk { font-size: 10px; font-weight: 700; fill: #b45309; }
+      .type { font-size: 10.5px; fill: #64748b; text-anchor: end; }
+      .rel { fill: none; stroke: #475569; stroke-width: 1.5; }
+      .rel-label { font-size: 10.5px; fill: #334155; font-weight: 600; }
+      .sep { stroke: #e2e8f0; stroke-width: 1; }
+      .card-bg { fill: #f4f7fb; }
+    </style>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+      <path d="M0,1 L7,4 L0,7" fill="none" stroke="#475569" stroke-width="1.3"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1280" height="860"/>
+  <text x="40" y="42" class="title">DER — Rede Raízes do Nordeste (SQLite)</text>
+  <text x="40" y="64" class="subtitle">Compatível com migrations 001_initial.sql, 002_auth.sql, 003_compliance.sql e 004_tokens_products.sql · PK = Chave Primária · FK = Chave Estrangeira</text>
+
+  <!-- RELATIONSHIP LINES (drawn under boxes) -->
+  <!-- UNITS -> INVENTORY -->
+  <path class="rel" d="M 240 140 L 340 140" marker-end="url(#arrow)"/>
+  <text x="275" y="133" class="rel-label">1 : N</text>
+
+  <!-- PRODUCTS -> INVENTORY -->
+  <path class="rel" d="M 650 140 L 560 140" marker-end="url(#arrow)"/>
+  <text x="593" y="133" class="rel-label">1 : N</text>
+
+  <!-- UNITS -> MOVEMENTS -->
+  <path class="rel" d="M 140 185 L 140 290 L 340 290" marker-end="url(#arrow)"/>
+  <text x="220" y="283" class="rel-label">1 : N</text>
+
+  <!-- PRODUCTS -> MOVEMENTS -->
+  <path class="rel" d="M 750 220 L 750 290 L 560 290" marker-end="url(#arrow)"/>
+  <text x="640" y="283" class="rel-label">1 : N</text>
+
+  <!-- UNITS -> ORDERS -->
+  <path class="rel" d="M 95 185 L 95 510 L 340 510" marker-end="url(#arrow)"/>
+  <text x="195" y="503" class="rel-label">1 : N</text>
+
+  <!-- CUSTOMERS -> ORDERS -->
+  <path class="rel" d="M 240 605 L 340 605" marker-end="url(#arrow)"/>
+  <text x="272" y="598" class="rel-label">0..1 : N</text>
+
+  <!-- CUSTOMERS -> USERS -->
+  <path class="rel" d="M 140 660 L 140 710" marker-end="url(#arrow)"/>
+  <text x="148" y="690" class="rel-label">0..1 : 1</text>
+
+  <!-- ORDERS -> ORDER_ITEMS -->
+  <path class="rel" d="M 560 510 L 650 510" marker-end="url(#arrow)"/>
+  <text x="592" y="503" class="rel-label">1 : N</text>
+
+  <!-- PRODUCTS -> ORDER_ITEMS -->
+  <path class="rel" d="M 800 220 L 800 450" marker-end="url(#arrow)"/>
+  <text x="808" y="340" class="rel-label">1 : N</text>
+
+  <!-- ORDERS -> AUDIT -->
+  <path class="rel" d="M 560 630 L 650 630" marker-end="url(#arrow)"/>
+  <text x="592" y="623" class="rel-label">1 : N</text>
+
+  <!-- USERS -> AUDIT -->
+  <path class="rel" d="M 260 770 L 760 770 L 760 725" marker-end="url(#arrow)"/>
+  <text x="520" y="763" class="rel-label">0..1 : N</text>
+
+  <!-- USERS -> ACCESS_LOGS -->
+  <path class="rel" d="M 260 805 L 980 805 L 980 650" marker-end="url(#arrow)"/>
+  <text x="900" y="798" class="rel-label">0..1 : N</text>
+
+  <!-- USERS -> REFRESH_TOKENS -->
+  <path class="rel" d="M 260 735 L 950 735 L 950 385" marker-end="url(#arrow)"/>
+  <text x="880" y="728" class="rel-label">1 : N</text>
+
+  <!-- TABLE: UNITS -->
+  <g transform="translate(40,100)">
+    <rect class="box" width="200" height="85"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v24 h-200 z"/>
+    <text x="12" y="21" class="tbl">UNITS</text>
+    <text x="12" y="50" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="188" y="50" class="type">TEXT</text>
+    <line class="sep" x1="10" y1="58" x2="190" y2="58"/>
+    <text x="12" y="74" class="col">name</text><text x="188" y="74" class="type">TEXT NN</text>
+  </g>
+
+  <!-- TABLE: INVENTORY -->
+  <g transform="translate(340,95)">
+    <rect class="box" width="220" height="108"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">INVENTORY</text>
+    <text x="12" y="50" class="col"><tspan class="key-pk">PK</tspan> <tspan class="key-fk">FK</tspan> unit_id</text><text x="208" y="50" class="type">TEXT</text>
+    <line class="sep" x1="10" y1="58" x2="210" y2="58"/>
+    <text x="12" y="74" class="col"><tspan class="key-pk">PK</tspan> <tspan class="key-fk">FK</tspan> product_id</text><text x="208" y="74" class="type">TEXT</text>
+    <line class="sep" x1="10" y1="82" x2="210" y2="82"/>
+    <text x="12" y="98" class="col">quantity (>= 0)</text><text x="208" y="98" class="type">INT NN</text>
+  </g>
+
+  <!-- TABLE: PRODUCTS -->
+  <g transform="translate(650,95)">
+    <rect class="box" width="220" height="146"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">PRODUCTS</text>
+    <text x="12" y="50" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="208" y="50" class="type">TEXT</text>
+    <line class="sep" x1="10" y1="58" x2="210" y2="58"/>
+    <text x="12" y="74" class="col">name</text><text x="208" y="74" class="type">TEXT NN</text>
+    <line class="sep" x1="10" y1="82" x2="210" y2="82"/>
+    <text x="12" y="98" class="col">category</text><text x="208" y="98" class="type">TEXT NN</text>
+    <line class="sep" x1="10" y1="106" x2="210" y2="106"/>
+    <text x="12" y="122" class="col">price (>= 0)</text><text x="208" y="122" class="type">INT NN</text>
+    <line class="sep" x1="10" y1="128" x2="210" y2="128"/>
+    <text x="12" y="141" class="col">active (0 | 1)</text><text x="208" y="141" class="type">INT NN</text>
+  </g>
+
+  <!-- TABLE: REFRESH_TOKENS -->
+  <g transform="translate(950,245)">
+    <rect class="box" width="290" height="162"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h274 a8,8 0 0 1 8,8 v24 h-290 z"/>
+    <text x="12" y="21" class="tbl">REFRESH_TOKENS</text>
+    <text x="12" y="48" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="278" y="48" class="type">INT</text>
+    <text x="12" y="68" class="col"><tspan class="key-fk">FK</tspan> user_id</text><text x="278" y="68" class="type">INT NN</text>
+    <text x="12" y="88" class="col">token_hash (UQ)</text><text x="278" y="88" class="type">TEXT NN</text>
+    <text x="12" y="108" class="col">expires_at</text><text x="278" y="108" class="type">TEXT NN</text>
+    <text x="12" y="128" class="col">revoked_at</text><text x="278" y="128" class="type">TEXT</text>
+    <text x="12" y="148" class="col">created_at</text><text x="278" y="148" class="type">TEXT NN</text>
+  </g>
+
+  <!-- TABLE: MOVEMENTS -->
+  <g transform="translate(340,238)">
+    <rect class="box" width="220" height="168"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">MOVEMENTS</text>
+    <text x="12" y="50" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="208" y="50" class="type">INT</text>
+    <line class="sep" x1="10" y1="58" x2="210" y2="58"/>
+    <text x="12" y="74" class="col"><tspan class="key-fk">FK</tspan> unit_id</text><text x="208" y="74" class="type">TEXT</text>
+    <line class="sep" x1="10" y1="82" x2="210" y2="82"/>
+    <text x="12" y="98" class="col"><tspan class="key-fk">FK</tspan> product_id</text><text x="208" y="98" class="type">TEXT</text>
+    <line class="sep" x1="10" y1="106" x2="210" y2="106"/>
+    <text x="12" y="122" class="col">delta</text><text x="208" y="122" class="type">INT NN</text>
+    <line class="sep" x1="10" y1="130" x2="210" y2="130"/>
+    <text x="12" y="146" class="col">reason</text><text x="208" y="146" class="type">TEXT NN</text>
+    <line class="sep" x1="10" y1="154" x2="210" y2="154"/>
+    <text x="12" y="164" class="col">created_at</text><text x="208" y="164" class="type">TEXT NN</text>
+  </g>
+
+  <!-- TABLE: CUSTOMERS -->
+  <g transform="translate(40,536)">
+    <rect class="box" width="200" height="124"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h184 a8,8 0 0 1 8,8 v24 h-200 z"/>
+    <text x="12" y="21" class="tbl">CUSTOMERS</text>
+    <text x="12" y="50" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="188" y="50" class="type">INT</text>
+    <line class="sep" x1="10" y1="58" x2="190" y2="58"/>
+    <text x="12" y="74" class="col">consent</text><text x="188" y="74" class="type">INT NN</text>
+    <line class="sep" x1="10" y1="82" x2="190" y2="82"/>
+    <text x="12" y="98" class="col">points</text><text x="188" y="98" class="type">INT NN</text>
+    <line class="sep" x1="10" y1="106" x2="190" y2="106"/>
+    <text x="12" y="119" class="col">consent_at</text><text x="188" y="119" class="type">TEXT</text>
+  </g>
+
+  <!-- TABLE: USERS -->
+  <g transform="translate(40,708)">
+    <rect class="box" width="220" height="132"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">USERS</text>
+    <text x="12" y="46" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="208" y="46" class="type">INT</text>
+    <text x="12" y="61" class="col">name · email (UQ)</text><text x="208" y="61" class="type">TEXT NN</text>
+    <text x="12" y="76" class="col">password_hash</text><text x="208" y="76" class="type">TEXT NN</text>
+    <text x="12" y="91" class="col">role (CHECK enum)</text><text x="208" y="91" class="type">TEXT NN</text>
+    <text x="12" y="106" class="col"><tspan class="key-fk">FK</tspan> customer_id (UQ)</text><text x="208" y="106" class="type">INT</text>
+    <text x="12" y="121" class="col">created_at</text><text x="208" y="121" class="type">TEXT NN</text>
+  </g>
+
+  <!-- TABLE: ORDERS -->
+  <g transform="translate(340,438)">
+    <rect class="box" width="220" height="270"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">ORDERS</text>
+    <text x="12" y="48" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="208" y="48" class="type">INT</text>
+    <text x="12" y="65" class="col"><tspan class="key-fk">FK</tspan> unit_id</text><text x="208" y="65" class="type">TEXT NN</text>
+    <text x="12" y="82" class="col"><tspan class="key-fk">FK</tspan> customer_id</text><text x="208" y="82" class="type">INT</text>
+    <text x="12" y="99" class="col">channel (canalPedido)</text><text x="208" y="99" class="type">TEXT NN</text>
+    <text x="12" y="116" class="col">status</text><text x="208" y="116" class="type">TEXT NN</text>
+    <text x="12" y="133" class="col">payment</text><text x="208" y="133" class="type">TEXT NN</text>
+    <text x="12" y="150" class="col">payment_method</text><text x="208" y="150" class="type">TEXT NN</text>
+    <text x="12" y="167" class="col">subtotal</text><text x="208" y="167" class="type">INT NN</text>
+    <text x="12" y="184" class="col">discount</text><text x="208" y="184" class="type">INT NN</text>
+    <text x="12" y="201" class="col">total</text><text x="208" y="201" class="type">INT NN</text>
+    <text x="12" y="218" class="col">points_used</text><text x="208" y="218" class="type">INT NN</text>
+    <text x="12" y="235" class="col">points_earned</text><text x="208" y="235" class="type">INT NN</text>
+    <text x="12" y="252" class="col">created_at</text><text x="208" y="252" class="type">TEXT NN</text>
+  </g>
+
+  <!-- TABLE: ORDER_ITEMS -->
+  <g transform="translate(650,450)">
+    <rect class="box" width="220" height="118"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">ORDER_ITEMS</text>
+    <text x="12" y="48" class="col"><tspan class="key-pk">PK</tspan> <tspan class="key-fk">FK</tspan> order_id</text><text x="208" y="48" class="type">INT</text>
+    <text x="12" y="66" class="col"><tspan class="key-pk">PK</tspan> <tspan class="key-fk">FK</tspan> product_id</text><text x="208" y="66" class="type">TEXT</text>
+    <text x="12" y="84" class="col">quantity</text><text x="208" y="84" class="type">INT NN</text>
+    <text x="12" y="102" class="col">price</text><text x="208" y="102" class="type">INT NN</text>
+  </g>
+
+  <!-- TABLE: AUDIT -->
+  <g transform="translate(650,590)">
+    <rect class="box" width="220" height="135"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h204 a8,8 0 0 1 8,8 v24 h-220 z"/>
+    <text x="12" y="21" class="tbl">AUDIT</text>
+    <text x="12" y="48" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="208" y="48" class="type">INT</text>
+    <text x="12" y="65" class="col"><tspan class="key-fk">FK</tspan> order_id</text><text x="208" y="65" class="type">INT</text>
+    <text x="12" y="82" class="col"><tspan class="key-fk">FK</tspan> user_id</text><text x="208" y="82" class="type">INT</text>
+    <text x="12" y="99" class="col">action</text><text x="208" y="99" class="type">TEXT NN</text>
+    <text x="12" y="116" class="col">value · created_at</text><text x="208" y="116" class="type">TEXT NN</text>
+  </g>
+
+  <!-- TABLE: ACCESS_LOGS -->
+  <g transform="translate(950,450)">
+    <rect class="box" width="290" height="200"/>
+    <path class="hdr" d="M0,8 a8,8 0 0 1 8,-8 h274 a8,8 0 0 1 8,8 v24 h-290 z"/>
+    <text x="12" y="21" class="tbl">ACCESS_LOGS (LGPD)</text>
+    <text x="12" y="48" class="col"><tspan class="key-pk">PK</tspan> id</text><text x="278" y="48" class="type">INT</text>
+    <text x="12" y="68" class="col"><tspan class="key-fk">FK</tspan> user_id</text><text x="278" y="68" class="type">INT</text>
+    <text x="12" y="88" class="col">user_role</text><text x="278" y="88" class="type">TEXT</text>
+    <text x="12" y="108" class="col">action</text><text x="278" y="108" class="type">TEXT NN</text>
+    <text x="12" y="128" class="col">resource</text><text x="278" y="128" class="type">TEXT NN</text>
+    <text x="12" y="148" class="col">resource_id</text><text x="278" y="148" class="type">TEXT</text>
+    <text x="12" y="168" class="col">path</text><text x="278" y="168" class="type">TEXT NN</text>
+    <text x="12" y="188" class="col">created_at</text><text x="278" y="188" class="type">TEXT NN</text>
+  </g>
+
+  <!-- LEGEND -->
+  <g transform="translate(950,100)">
+    <rect fill="#ffffff" stroke="#cbd5e1" stroke-width="1" rx="8" width="290" height="122"/>
+    <text x="16" y="26" font-size="12.5" font-weight="700" fill="#0f2544">Legenda</text>
+    <text x="16" y="48" class="col"><tspan class="key-pk">PK</tspan> Chave primária</text>
+    <text x="16" y="68" class="col"><tspan class="key-fk">FK</tspan> Chave estrangeira</text>
+    <text x="16" y="88" class="col">NN = NOT NULL · UQ = UNIQUE</text>
+    <text x="16" y="108" class="col">Valores monetários em centavos (INT)</text>
+  </g>
+</svg>
