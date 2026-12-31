@@ -1,0 +1,55 @@
+
+> raizes-do-nordeste-api@1.3.0 test:collection
+> node tests/run-collection.js
+
+(node:20701) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+OK 01 · Login gerente
+OK 02 · Login atendente
+OK 03 · Login cozinha
+OK 04 · Autocadastro cliente
+OK 05 · Consultar /auth/me
+OK 06 · Sem token retorna 401
+OK 07 · Token inválido retorna 401
+OK 08 · Escalada de perfil no cadastro (403)
+OK 09 · Cliente sem permissão no estoque (403)
+OK 10 · Listar unidades
+OK 11 · Cardápio da matriz
+OK 12 · Entrada de estoque (gerente)
+OK 13 · Criar pedido APP (cliente)
+OK 14 · Filtrar por canal (atendente)
+OK 15 · Aprovar pagamento (cliente)
+OK 16 · EM_PREPARO (cozinha)
+OK 17 · PRONTO (cozinha)
+OK 18 · Cozinha não entrega pedido (403)
+OK 19 · ENTREGUE (atendente)
+OK 20 · Consultar pontos (cliente)
+OK 21 · Auditoria (gerente)
+OK 22 · Criar pedido para recusa
+OK 23 · Recusar pagamento
+OK 24 · Canal obrigatório
+OK 25 · Quantidade com formato inválido
+OK 26 · Estoque insuficiente
+OK 27 · Produto inexistente
+OK 28 · Canal inválido
+OK 29 · Resgate sem saldo
+OK 30 · Consultar promoções
+OK 31 · Listar unidades paginadas
+OK 32 · Filtrar pedidos por canal e status
+OK 33 · Consultar estoque por unidade (cozinha)
+OK 34 · Consultar histórico de fidelidade (cliente)
+OK 35 · Consultar logs de acesso LGPD (gerente)
+OK 36 · Atendente sem permissão em logs LGPD (403)
+OK 37 · Listar produtos paginados
+OK 38 · Criar produto (gerente)
+OK 39 · Atualizar produto (gerente)
+OK 40 · Inativar produto (204)
+OK 41 · Refresh token do cliente
+OK 42 · Logout do cliente (204)
+OK 43 · Refresh revogado retorna 401
+OK 44 · Criar unidade (gerente)
+OK 45 · Renomear unidade (gerente)
+OK 46 · Atendente sem permissão em unidades (403)
+OK 47 · Excluir unidade em uso (409)
+OK 48 · Excluir unidade sem uso (204)
+48 cenários aprovados; 0 falhas.
